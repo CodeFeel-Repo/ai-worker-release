@@ -86,9 +86,12 @@ if (-not (Test-Path $csc)) { throw "csc.exe not found: $csc" }
 $launcherTemplate = Get-Content (Join-Path $SourceDir "release\AIWorkerLauncher.cs") -Raw -Encoding UTF8
 $launcherCs = Join-Path $SourceDir "target\AIWorkerLauncher.gen.cs"
 $launcherTemplate.Replace("__APP_VERSION__", $version) | Set-Content -Path $launcherCs -Encoding UTF8
+$updaterCs = Join-Path $SourceDir "release\PreLaunchUpdater.cs"
 
 $exePath = Join-Path $ReleaseDir "$AppName.exe"
-& $csc /nologo /target:winexe /platform:x64 /optimize+ "/win32icon:$iconIco" "/out:$exePath" /r:System.Windows.Forms.dll $launcherCs
+& $csc /nologo /target:winexe /platform:x64 /optimize+ "/win32icon:$iconIco" "/out:$exePath" `
+    /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Web.Extensions.dll `
+    $launcherCs $updaterCs
 if ($LASTEXITCODE -ne 0) { throw "Launcher EXE build failed!" }
 Copy-Item -Path $iconIco -Destination (Join-Path $ReleaseDir "app.ico") -Force
 
