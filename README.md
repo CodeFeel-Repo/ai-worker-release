@@ -2,7 +2,7 @@
 
 **CodeFeel AI Worker**는 API 키 없이 로컬 계정 로그인 기반으로 **Gemini(Antigravity)**와 **ChatGPT(Codex)**를 한 화면에서 동시에 연결해 대화하고, **n8n 스타일 시각적 노드 워크플로우**로 데이터 검증·업데이트 작업을 수행할 수 있는 **경량 Windows x64 JavaFX 데스크톱 앱**입니다.
 
-> 최신 버전: **v1.0.32** · Java 런타임(JRE)을 포함하지 않은 경량 네이티브 Windows x64 EXE 런처로 배포되며, 실행 시 다른 PC에 설치된 Java 17+ 환경을 자동으로 탐색합니다.
+> 최신 버전: **v1.0.33** · Java 런타임(JRE)을 포함하지 않은 경량 네이티브 Windows x64 EXE 런처로 배포되며, 실행 시 다른 PC에 설치된 Java 17+ 환경을 자동으로 탐색합니다.
 
 ---
 
