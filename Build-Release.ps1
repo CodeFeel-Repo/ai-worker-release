@@ -30,6 +30,15 @@ $mvnw = "C:\02.SpringBoot\CodeFeel-Handy\web\mvnw.cmd"
 & $mvnw -f (Join-Path $SourceDir "pom.xml") compile -o "-Daether.syncContext.named.factory=noop"
 if ($LASTEXITCODE -ne 0) { throw "Maven compile failed!" }
 
+# 3-1. 네이티브 Windows 작업표시줄 통합 JNI DLL 빌드 (AI-Office 동일 방식)
+$jdkHome = Split-Path -Parent (Split-Path -Parent (Get-Command javac).Source)
+$nativeOut = Join-Path $targetDir "native"
+& (Join-Path $SourceDir "release\Build-WindowsTaskbar.ps1") -OutputDirectory $nativeOut -JdkPath $jdkHome
+if ($LASTEXITCODE -ne 0) { throw "windows-taskbar.dll build failed!" }
+$dllDestDir = Join-Path $targetDir "classes\com\codefeel\webai"
+New-Item -ItemType Directory -Path $dllDestDir -Force | Out-Null
+Copy-Item -Path (Join-Path $nativeOut "windows-taskbar.dll") -Destination (Join-Path $dllDestDir "windows-taskbar.dll") -Force
+
 # 4. Release 폴더 정리 (.git 유지)
 if (-not (Test-Path $ReleaseDir)) {
     New-Item -ItemType Directory -Path $ReleaseDir -Force | Out-Null
