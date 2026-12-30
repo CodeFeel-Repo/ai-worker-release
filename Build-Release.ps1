@@ -34,7 +34,7 @@ if ($LASTEXITCODE -ne 0) { throw "Maven compile failed!" }
 if (-not (Test-Path $ReleaseDir)) {
     New-Item -ItemType Directory -Path $ReleaseDir -Force | Out-Null
 }
-Get-ChildItem -Path $ReleaseDir -Force | Where-Object { $_.Name -ne ".git" } | ForEach-Object {
+Get-ChildItem -Path $ReleaseDir -Force | Where-Object { $_.Name -ne ".git" -and $_.Name -ne ".gitignore" } | ForEach-Object {
     Remove-Item -Path $_.FullName -Recurse -Force
 }
 
