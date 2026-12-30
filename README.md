@@ -2,7 +2,7 @@
 
 **CodeFeel AI Worker**는 API 키 없이 로컬 계정 로그인 기반으로 **Gemini(Antigravity)**와 **ChatGPT(Codex)**를 한 화면에서 동시에 연결해 대화하고, **n8n 스타일 시각적 노드 워크플로우**로 데이터 검증·업데이트 작업을 수행할 수 있는 **경량 Windows x64 JavaFX 데스크톱 앱**입니다.
 
-> 최신 버전: **v1.0.19** · Java 런타임(JRE)을 포함하지 않은 경량 네이티브 Windows x64 EXE 런처로 배포되며, 실행 시 다른 PC에 설치된 Java 17+ 환경을 자동으로 탐색합니다.
+> 최신 버전: **v1.0.20** · Java 런타임(JRE)을 포함하지 않은 경량 네이티브 Windows x64 EXE 런처로 배포되며, 실행 시 다른 PC에 설치된 Java 17+ 환경을 자동으로 탐색합니다.
 
 ---
 
@@ -28,10 +28,10 @@
   - 네이티브 Windows x64 EXE 런처(`AI Worker.exe`), 내장 **`windows-taskbar.dll` JNI**로 실행 프로세스(`javaw.exe`) 내부에 `SetCurrentProcessExplicitAppUserModelID` 선행 호출 및 창 `HWND` 속성 일치 처리
   - 상대경로 기반 바로가기(`AI Worker.lnk`), 시작 메뉴 등록, `AppUserModelID(CodeFeel.AIWorker)` 및 아이콘 일치로 중복 아이콘 방지
   - 배치 파일(`.bat`)이나 `javaw.exe` 직접 실행 바로가기 미사용
-- **시작 시 자동 업데이트 확인 & 실시간 진행률 바**
-  - 앱 실행 직후 **최소 3초 업데이트 확인 창**으로 GitHub Releases 최신 `update-manifest.json` 자동 조회
-  - 새 버전 감지 시 선택 팝업 없이 **자동으로 업데이트 시작**
-  - **실시간 다운로드 `ProgressBar` + 받은 용량 / 전체 용량 (%) + 단계별 상태**(다운로드 → **SHA-256 무결성 검증** → 압축 해제 → 자동 재시작)
+- **Java 실행 전 네이티브 자동 업데이트 (AI-Office 방식)**
+  - `AI Worker.exe` 실행 시 JavaFX를 띄우기 전에 먼저 어두운 테마의 업데이트 창(`최신 업데이트 확인 중...`)으로 GitHub Releases 최신 `update-manifest.json` 자동 조회
+  - 새 버전 감지 시 선택 팝업 없이 **즉시 실시간 `ProgressBar` 다운로드 + 받은 용량 / 전체 용량 (%) + SHA-256 무결성 검증 + 네이티브 도우미 교체** 후 새 버전으로 바로 진입
+  - 오프라인/API 오류 또는 **`이번에는 건너뛰기`** 클릭 시 현재 버전으로 바로 실행
   - 업데이트 이후에도 **작업표시줄 고정, 바로가기, SQLite 설정, 워크플로우 JSON 그대로 유지**
   - 상단 바 **`재실행`** 버튼으로 원클릭 프로그램 재시작 지원
 
