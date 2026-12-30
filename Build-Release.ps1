@@ -182,8 +182,9 @@ $manifestObj = [ordered]@{
     runtimeBundled = $false
     releasedAt     = $releasedAt
 }
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $manifestJsonPath = Join-Path $ReleaseDir "update-manifest.json"
-$manifestObj | ConvertTo-Json -Depth 5 | Set-Content -Path $manifestJsonPath -Encoding UTF8
+[System.IO.File]::WriteAllText($manifestJsonPath, ($manifestObj | ConvertTo-Json -Depth 5), $utf8NoBom)
 
 # 11. ZIP 아카이브 생성 (.git, Build-Release.ps1, README.md, 기존 ZIP 제외)
 $zipPath = Join-Path $ReleaseDir $zipName
@@ -199,10 +200,10 @@ try {
     Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
 }
 
-# 12. ZIP SHA-256 계산 후 update-manifest.json 갱신 (외부 첨부용 & 저장소용)
+# 12. ZIP SHA-256 계산 후 update-manifest.json 갱신 (UTF-8 without BOM)
 $sha256 = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
 $manifestObj.sha256 = $sha256
-$manifestObj | ConvertTo-Json -Depth 5 | Set-Content -Path $manifestJsonPath -Encoding UTF8
+[System.IO.File]::WriteAllText($manifestJsonPath, ($manifestObj | ConvertTo-Json -Depth 5), $utf8NoBom)
 
 Write-Host "=== Release Build Complete ===" -ForegroundColor Green
 Write-Host "Version : $version ($tag)"
