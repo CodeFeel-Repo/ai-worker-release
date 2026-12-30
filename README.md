@@ -2,7 +2,7 @@
 
 **CodeFeel AI Worker**는 API 키 없이 로컬 계정 로그인 기반으로 **Gemini(Antigravity)**와 **ChatGPT(Codex)**를 한 화면에서 동시에 연결해 대화하고, **n8n 스타일 시각적 노드 워크플로우**로 데이터 검증·업데이트 작업을 수행할 수 있는 **경량 Windows x64 JavaFX 데스크톱 앱**입니다.
 
-> Java 런타임(JRE)을 포함하지 않은 경량 EXE 런처로 배포되며, 실행 시 PC에 설치된 Java 17+ 환경을 자동으로 탐색합니다.
+> 최신 버전: **v1.0.9** · Java 런타임(JRE)을 포함하지 않은 경량 네이티브 Windows x64 EXE 런처로 배포되며, 실행 시 다른 PC에 설치된 Java 17+ 환경을 자동으로 탐색합니다.
 
 ---
 
@@ -23,10 +23,15 @@
   - **`사람 승인` 단계** 미리보기·수정 후 계속 진행
 - **독립 SQLite 저장 공간**
   - DB 접속 정보는 웹 프로젝트와 완전히 분리된 `%LOCALAPPDATA%\CodeFeel\web-ai\web-ai.db`에 안전하게 보관됩니다.
-- **작업표시줄 고정 & 안전 자동 업데이트**
-  - 네이티브 Windows x64 EXE 런처(`AI Worker.exe`)와 `AppUserModelID(CodeFeel.AIWorker)` 일치 바로가기(`AI Worker.lnk`) 제공
-  - GitHub Releases `update-manifest.json` 기반 **SHA-256 무결성 검증 자동 업데이트**
-  - 업데이트 이후에도 **작업표시줄 고정, 바로가기, SQLite 설정, 워크플로우 JSON 유지**
+- **Windows 11/10 작업표시줄 고정 & 중복 방지**
+  - 네이티브 Windows x64 EXE 런처(`AI Worker.exe`), 내장 **`windows-taskbar.dll` JNI**로 실행 프로세스(`javaw.exe`) 내부에 `SetCurrentProcessExplicitAppUserModelID` 선행 호출 및 창 `HWND` 속성 일치 처리
+  - 상대경로 기반 바로가기(`AI Worker.lnk`), 시작 메뉴 등록, `AppUserModelID(CodeFeel.AIWorker)` 및 아이콘 일치로 중복 아이콘 방지
+  - 배치 파일(`.bat`)이나 `javaw.exe` 직접 실행 바로가기 미사용
+- **시작 시 자동 업데이트 확인 & 실시간 진행률 바**
+  - 앱 실행 직후 **최소 3초 업데이트 확인 창**으로 GitHub Releases 최신 `update-manifest.json` 자동 조회
+  - 새 버전 감지 시 안내 팝업(`지금 업데이트` / `나중에`) 표시
+  - 승인 시 **실시간 다운로드 `ProgressBar` + 받은 용량 / 전체 용량 (%) + 단계별 상태**(다운로드 → **SHA-256 무결성 검증** → 압축 해제 → 자동 재시작)
+  - 업데이트 이후에도 **작업표시줄 고정, 바로가기, SQLite 설정, 워크플로우 JSON 그대로 유지**
 
 ---
 
@@ -53,9 +58,10 @@
 
 ## 자동 업데이트 안내
 
-- 상단 바 **`업데이트 확인`** 버튼을 누르면 최신 `update-manifest.json`을 확인합니다.
-- 새 버전이 있으면 ZIP을 다운로드하고 **SHA-256 체크섬**을 검증한 뒤 앱 파일만 안전하게 교체 후 재시작합니다.
-- 사용자 데이터(`%LOCALAPPDATA%\CodeFeel\web-ai\web-ai.db`, `workflows/*.json`) 및 **작업표시줄 고정 상태**는 그대로 유지됩니다.
+- **자동 확인**: 앱 실행 시 **`최신 업데이트 확인 중...` 창(최소 3초)**이 표시되며 GitHub에서 최신 버전을 확인합니다.
+- **수동 확인**: 상단 바 **`업데이트 확인`** 버튼으로 언제든 다시 확인할 수 있습니다.
+- **안전 교체**: 새 버전 승인 시 실시간 **`ProgressBar`** 창으로 다운로드하고 **SHA-256 체크섬**을 검증한 뒤 앱 파일만 안전하게 교체·재시작합니다.
+- **데이터 유지**: 사용자 데이터(`%LOCALAPPDATA%\CodeFeel\web-ai\web-ai.db`, `workflows/*.json`)와 **작업표시줄 고정 상태**는 그대로 유지됩니다.
 
 ---
 
@@ -66,15 +72,16 @@ powershell -ExecutionPolicy Bypass -File .\Build-Release.ps1
 ```
 
 실행 결과:
-- `AI Worker.exe` (Java 런타임 미포함 Windows x64 런처)
-- `AI Worker.lnk` (AppUserModelID 일치 바로가기)
-- `AI-Worker.jar` 및 `lib/`
-- `update-manifest.json` (SHA-256 포함)
+- `AI Worker.exe` (Java 런타임 미포함 Windows x64 네이티브 런처)
+- `AI Worker.lnk` (상대경로 기반, `AppUserModelID=CodeFeel.AIWorker` 일치 바로가기)
+- `AI-Worker.jar` (`windows-taskbar.dll` 내장) 및 `lib/`
+- `app.ico`
+- `update-manifest.json` (UTF-8 BOM 없음, SHA-256 포함)
 - `AI-Worker-Release-<버전>-windows-x64.zip`
 
 ---
 
-## 라이선스 및 안내
+## 라이선스 및 SEO 키워드
 
 - 본 프로젝트는 **CodeFeel**에서 배포하는 로컬 데스크톱 유틸리티입니다.
-- **키워드**: CodeFeel AI Worker, Windows AI 채팅방, Gemini, ChatGPT, Antigravity, Codex, JavaFX, 로컬 AI 워크플로우, n8n 스타일, API 키 없는 AI 클라이언트, 자동 업데이트
+- **키워드**: CodeFeel AI Worker, Windows AI 채팅방, 멀티 AI 클라이언트, Gemini, ChatGPT, Antigravity, Codex, JavaFX 데스크톱 앱, 로컬 AI 워크플로우, n8n 스타일 노드 에디터, API 키 없는 AI, 작업표시줄 고정 AppUserModelID, 자동 업데이트 ProgressBar, SHA-256 무결성 검증, SQLite, JRE 미포함 Windows EXE
