@@ -5,8 +5,8 @@
     "appUserModelId":  "CodeFeel.AIWorker",
     "assetName":  "AI-Worker-Release-1.0.39-windows-x64.zip",
     "downloadUrl":  "https://github.com/CodeFeel-Repo/ai-worker-release/releases/download/v1.0.39/AI-Worker-Release-1.0.39-windows-x64.zip",
-    "sha256":  "66c8d6344160341b0afcdd3e380d6d74d63cbcfb4ebebf5c6d8dd5822587a5c0",
+    "sha256":  "9bc026607e51bae3d28c26609b3fe774915b3d124cfab9701066cccd3a0c2244",
     "minJavaVersion":  17,
     "runtimeBundled":  false,
-    "releasedAt":  "2026-12-31T04:23:51+09:00"
+    "releasedAt":  "2026-12-31T18:33:21+09:00"
 }
