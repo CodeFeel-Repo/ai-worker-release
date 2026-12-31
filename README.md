@@ -2,7 +2,7 @@
 
 **CodeFeel AI Worker**는 API 키 없이 로컬 계정 로그인 기반으로 **Gemini(Antigravity)**와 **ChatGPT(Codex)**를 한 화면에서 동시에 연결해 대화하고, **n8n 스타일 시각적 노드 워크플로우**로 데이터 검증·업데이트 작업을 수행할 수 있는 **경량 Windows x64 JavaFX 데스크톱 앱**입니다.
 
-> 최신 버전: **v1.0.48** · Java 런타임(JRE)을 포함하지 않은 경량 네이티브 Windows x64 EXE 런처로 배포되며, 실행 시 다른 PC에 설치된 Java 17+ 환경을 자동으로 탐색합니다.
+> 최신 버전: **v1.0.49** · Java 런타임(JRE)을 포함하지 않은 경량 네이티브 Windows x64 EXE 런처로 배포되며, 실행 시 다른 PC에 설치된 Java 17+ 환경을 자동으로 탐색합니다.
 
 ---
 
@@ -18,6 +18,7 @@
   - `로또 번호`, `AI 에이전트 스킬`, `세계사 타임라인` 기본 3종 + **`+ 워크플로우`** 버튼으로 사용자 정의 워크플로우 무제한 추가 (`workflows/*.json` 자동 저장·복원)
   - **드래그 이동 노드**, **상·하·좌·우 4방향 포트**, **드래그 & 클릭 연결선(방향성 화살표 표시)**, **곡선 드래그 이동**, **`Delete` 키 삭제**
   - 연결선 가운데 **`진행 O` / `진행 X`** 토글 버튼
+  - **노드별 부분 실행**: 노드 우클릭 **`▶ 이 노드부터 실행`** 메뉴 및 우측 `노드설정` 패널 **`▶ 여기서 실행`** 버튼으로 선택한 노드부터 후속 워크플로우만 실행 (이전 단계 캐시 출력 자동 전달)
   - **병렬 실행(Fan-out) 및 결과 병합(Fan-in)** DAG 엔진
   - 노드별 **`AI 사용`** 체크박스(사용 시 빨간 `AI` 배지), **`기능` 레이어 팝업(`DB 연결` / `프로젝트 폴더(DIR)` / `개발툴(TOOL)`)**, 각 배지 클릭 → **SQLite 설정 창 열기**
   - **`사람 승인` 단계** 미리보기·수정 후 계속 진행
@@ -85,4 +86,4 @@ powershell -ExecutionPolicy Bypass -File .\Build-Release.ps1
 ## 라이선스 및 SEO 키워드
 
 - 본 프로젝트는 **CodeFeel**에서 배포하는 로컬 데스크톱 유틸리티입니다.
-- **키워드**: CodeFeel AI Worker, Windows AI 채팅방, 멀티 AI 클라이언트, Gemini, ChatGPT, Antigravity, Codex, JavaFX 데스크톱 앱, 로컬 AI 워크플로우, n8n 스타일 노드 에디터, 워크플로우 연결선 방향 화살표, API 키 없는 AI, 작업표시줄 고정 AppUserModelID, 자동 업데이트 ProgressBar, SHA-256 무결성 검증, SQLite, JRE 미포함 Windows EXE
+- **키워드**: CodeFeel AI Worker, Windows AI 채팅방, 멀티 AI 클라이언트, Gemini, ChatGPT, Antigravity, Codex, JavaFX 데스크톱 앱, 로컬 AI 워크플로우, n8n 스타일 노드 에디터, 워크플로우 부분 실행, 노드별 실행, 워크플로우 연결선 방향 화살표, API 키 없는 AI, 작업표시줄 고정 AppUserModelID, 자동 업데이트 ProgressBar, SHA-256 무결성 검증, SQLite, JRE 미포함 Windows EXE
