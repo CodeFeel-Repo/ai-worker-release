@@ -1,12 +1,12 @@
 {
     "appName":  "CodeFeel AI Worker",
-    "version":  "1.0.40",
-    "tag":  "v1.0.40",
+    "version":  "1.0.41",
+    "tag":  "v1.0.41",
     "appUserModelId":  "CodeFeel.AIWorker",
-    "assetName":  "AI-Worker-Release-1.0.40-windows-x64.zip",
-    "downloadUrl":  "https://github.com/CodeFeel-Repo/ai-worker-release/releases/download/v1.0.40/AI-Worker-Release-1.0.40-windows-x64.zip",
-    "sha256":  "9da7d0dd2fe0fdfd0c7741c645485f9766e23b9d68e0d6a72e0d23017c431855",
+    "assetName":  "AI-Worker-Release-1.0.41-windows-x64.zip",
+    "downloadUrl":  "https://github.com/CodeFeel-Repo/ai-worker-release/releases/download/v1.0.41/AI-Worker-Release-1.0.41-windows-x64.zip",
+    "sha256":  "79256d3c0dc17069652f391d6ca5dae14143bb5f303561c0e652d3e28e893a57",
     "minJavaVersion":  17,
     "runtimeBundled":  false,
-    "releasedAt":  "2026-12-31T19:12:09+09:00"
+    "releasedAt":  "2026-12-31T19:21:40+09:00"
 }
