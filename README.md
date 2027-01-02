@@ -2,7 +2,7 @@
 
 **CodeFeel AI Worker**는 API 키 없이 로컬 계정 로그인 기반으로 **Gemini(Antigravity)**와 **ChatGPT(Codex)**를 한 화면에서 동시에 연결해 대화하고, **n8n 스타일 시각적 노드 워크플로우**로 데이터 검증·업데이트 작업을 수행할 수 있는 **경량 Windows x64 JavaFX 데스크톱 앱**입니다.
 
-> 최신 버전: **v1.0.58** · Java 런타임(JRE)을 포함하지 않은 경량 네이티브 Windows x64 EXE 런처로 배포되며, 실행 시 다른 PC에 설치된 Java 17+ 환경을 자동으로 탐색합니다.
+> 최신 버전: **v1.0.59** · Java 런타임(JRE)을 포함하지 않은 경량 네이티브 Windows x64 EXE 런처로 배포되며, 실행 시 다른 PC에 설치된 Java 17+ 환경을 자동으로 탐색합니다.
 
 ---
 
@@ -18,8 +18,11 @@
   - 배포판 최초 실행 시 필수 구성(`기본 워크플로우`)으로 깔끔하게 시작하며, **`+ 워크플로우`** / **`복사`** / **`삭제`** 버튼으로 사용자 정의 워크플로우를 무제한 관리 (`workflows/*.json` 자동 저장·복원 및 선택 워크플로우 전체 삭제)
   - **드래그 이동 노드**, **상·하·좌·우 4방향 포트**, **드래그 & 클릭 연결선(방향성 화살표 표시)**, **곡선 드래그 이동**, **`Delete` 키 삭제**
   - 연결선 가운데 **`진행 O` / `진행 X`** 토글 버튼
-  - **`AI-DB` 노드 타입 (전체 CRUD)**: AI가 실제 DB 스키마를 참고해 SQL을 작성하고, Java JDBC가 `INSERT`/`UPDATE`/`DELETE`(WHERE 필수·트랜잭션) 및 `SELECT`/`SHOW`/`DESC`(최대 100행 마크다운 표)를 비밀번호 노출 없이 직접 실행
-  - **노드별 독립 DB 연결 (`DB*`)**: SQLite `mini_db_settings` 기반으로 각 노드마다 서로 다른 DB 연결 설정 가능 (미설정 시 공통 DB 자동 상속)
+  - **`AI-DB` 노드 타입 (전체 CRUD)**: AI가 실제 DB 스키마를 참고해 SQL을 작성하고, Java JDBC가 `INSERT`/`UPDATE`/`DELETE`(WHERE 필수·트랜잭션) 및 `SELECT`/`SHOW`/`DESC`(최대 100행 마크다운 표)를 비밀번호 노출 없이 직접 실행, 팝업 설정(`⚙`)에서도 AI/모델/추론 선택 지원
+  - **로컬 공용 MCP 서버 (`127.0.0.1:3847/mcp`)**: 상단바 `재실행` 우측 **`MCP 서버`** 버튼(`MCP ● ON`), 7개 표준 도구(`db_list_tables`, `db_describe_table`, `db_query`, `db_execute`, `workflow_list`, `workflow_get`, `node_db_list_scopes`), Bearer 인증 토큰 선택, **`AI 연동 안내`** 매뉴얼(Codex TOML · Gemini CLI · Cursor · Antigravity · Claude Desktop) 내장
+  - **노드별 독립 DB 연결 (`DB*`) & 보안 분리**: SQLite `mini_db_settings` 기반으로 공통 기본 DB 상속 없이 사용자 직접 설정만 사용, 도서관(`LIB`)의 `featureItems`(`DB_CONNECT`)도 `{{lib}}` / `{{lib:노드ID}}` 참조로 자동 연동
+  - **실시간 자동 감지 & 캔버스 UX**: `workflows/*.json` 변경 자동 감지(`WatchService`), 노드 **`[⚡][⚙][▶]`** 아이콘 배치, 3행 배지 클릭 전용, `42px` 드래그 연결 스냅, 캔버스 확장(`2000×1400`) 및 **중지/재렌더 시 스크롤 위치 유지**, `DB_SAVE` 완료 후 **3초 자동 대기**, 마지막 실행 출력 **1건 SQLite 저장/덮어쓰기**(`workflow_last_output`)
+  - **마크다운 뷰어(`MarkdownView`)**: 표(`| col |`), 코드블록, 제목, 목록, 인용을 순수 JavaFX로 렌더링하며 **마우스 드래그 선택 및 `Ctrl+C` 복사**, `원문 보기` 전환, `사람에게 확인·요청할 내용` 카드(`워크플로우 완료` · `마지막 실행 출력 보기` 공용) 지원
   - **`LIB` 도서관 (공유 참조) 노드**: 선 없이 어디서나 `{{lib}}` / `{{lib:노드ID}}`로 참조 가능, 클릭 시 방향성 없는 보라색 점선으로 참조 노드 동적 표시, 동일 기능 복수 추가·제목 지정 지원
   - **통일된 3행 노드 카드 & 안정된 포트 고정**: `[노드ID][AI][타입][⚙][▶]` / `title` / 세로 기능 목록 구조, `layoutChildren()` 기반 포트 좌표 고정, 우측 하단 `◢` 리사이즈 핸들, 휠 버튼 캔버스 이동
   - **노드 ID 배지 & 순번 자동 부여**: 각 노드 좌측 상단에 ID 배지(`n1`, `n2`…)를 표시하며, 신규 추가 노드는 `n1`, `n2`, `n3`… 순번 ID로 자동 생성
@@ -97,4 +100,4 @@ powershell -ExecutionPolicy Bypass -File .\Build-Release.ps1
 ## 라이선스 및 SEO 키워드
 
 - 본 프로젝트는 **CodeFeel**에서 배포하는 로컬 데스크톱 유틸리티입니다.
-- **키워드**: CodeFeel AI Worker, Windows AI 채팅방, 멀티 AI 클라이언트, Gemini, ChatGPT, Antigravity, Codex, JavaFX 데스크톱 앱, 로컬 AI 워크플로우, n8n 스타일 노드 에디터, AI-DB CRUD 자동 실행, 노드별 독립 DB 연결, 도서관 공유 참조 노드, 순환 루프 워크플로우, 워크플로우 내보내기 가져오기, 자동 DB INSERT 트랜잭션, 마크다운 표 렌더링, 워크플로우 부분 실행, 노드별 실행, 워크플로우 연결선 방향 화살표, GitHub 연동 워크플로우, 다중 프로젝트 폴더 관리, API 키 없는 AI, 작업표시줄 고정 AppUserModelID, 자동 업데이트 ProgressBar, SHA-256 무결성 검증, SQLite, JRE 미포함 Windows EXE
+- **키워드**: CodeFeel AI Worker, Windows AI 채팅방, 멀티 AI 클라이언트, Gemini, ChatGPT, Antigravity, Codex, MCP 서버, Model Context Protocol, Streamable HTTP, JavaFX 데스크톱 앱, 로컬 AI 워크플로우, n8n 스타일 노드 에디터, AI-DB CRUD 자동 실행, 노드별 독립 DB 연결, 도서관 공유 참조 노드, 순환 루프 워크플로우, 워크플로우 파일 자동 감지, 워크플로우 내보내기 가져오기, 자동 DB INSERT 트랜잭션, 마크다운 표 렌더링, 드래그 복사, 워크플로우 부분 실행, 노드별 실행, GitHub 연동 워크플로우, API 키 없는 AI, 작업표시줄 고정 AppUserModelID, 자동 업데이트 ProgressBar, SHA-256 무결성 검증, SQLite, JRE 미포함 Windows EXE
